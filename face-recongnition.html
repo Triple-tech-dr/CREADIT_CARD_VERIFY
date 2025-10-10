@@ -52,7 +52,7 @@
                             <input type="file" id="faceFile" accept="image/*" style="display: none;">
                             <div id="facePreview" class="preview-result" style="display: none;">
                                 <img id="facePreviewImg" src="" alt="Your selfie">
-                                <button class="btn-change" onclick="document.getElementById('faceFile').click()">
+                                <button class="btn-change" id="changeFaceImage">
                                     <i class="fas fa-sync"></i> Change
                                 </button>
                             </div>
@@ -70,7 +70,7 @@
                             </div>
                         </div>
                         
-                        <button class="btn-start-verification" id="startVerification">
+                        <button class="btn-start-verification" id="startVerification" disabled>
                             <i class="fas fa-play"></i>
                             Start Face Verification
                         </button>
@@ -103,8 +103,8 @@
                         </div>
                         
                         <div class="match-result" id="matchResult">
-                            <i class="fas fa-sync-alt fa-spin"></i>
-                            Waiting for verification to start...
+                            <i class="fas fa-info-circle"></i>
+                            Please upload your selfie to begin verification
                         </div>
                     </div>
                 </div>
