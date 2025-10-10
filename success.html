@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verification Complete | SecureCard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <i class="fas fa-shield-alt"></i>
+                <h1>SecureCard</h1>
+            </div>
+            <p class="tagline">Advanced Credit Card Verification System</p>
+        </header>
+
+        <div class="verification-process">
+            <div class="progress-steps">
+                <div class="step completed">
+                    <div class="step-number">1</div>
+                    <div class="step-label">Personal Info</div>
+                </div>
+                <div class="step completed">
+                    <div class="step-number">2</div>
+                    <div class="step-label">ID Verification</div>
+                </div>
+                <div class="step completed">
+                    <div class="step-number">3</div>
+                    <div class="step-label">Face Recognition</div>
+                </div>
+                <div class="step active">
+                    <div class="step-number">4</div>
+                    <div class="step-label">Success</div>
+                </div>
+            </div>
+
+            <div class="success-container">
+                <div class="success-animation">
+                    <div class="checkmark-circle">
+                        <div class="checkmark"></div>
+                    </div>
+                </div>
+                
+                <h2>Credit Card Successfully Activated!</h2>
+                <p class="success-message">Your credit card has been verified and activated successfully</p>
+                
+                <div class="credit-card-display">
+                    <div class="credit-card">
+                        <div class="card-header">
+                            <div class="card-chip"></div>
+                            <div class="contactless-icon">
+                                <i class="fas fa-wifi"></i>
+                            </div>
+                        </div>
+                        <div class="card-number">•••• •••• •••• <span id="lastFourDigits">1234</span></div>
+                        <div class="card-details">
+                            <div class="card-holder">
+                                <span class="label">Card Holder</span>
+                                <span id="cardHolderName">John Doe</span>
+                            </div>
+                            <div class="card-expiry">
+                                <span class="label">Expires</span>
+                                <span>12/28</span>
+                            </div>
+                        </div>
+                        <div class="card-logo">
+                            <i class="fab fa-cc-visa"></i>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="delivery-info">
+                    <div class="info-box">
+                        <div class="info-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div class="info-content">
+                            <h3>Card Details Delivered</h3>
+                            <p>Your credit card information has been sent to your registered email address</p>
+                            <p class="email-address" id="userEmail">johndoe@example.com</p>
+                        </div>
+                    </div>
+                    
+                    <div class="info-box">
+                        <div class="info-icon">
+                            <i class="fas fa-shipping-fast"></i>
+                        </div>
+                        <div class="info-content">
+                            <h3>Physical Card Delivery</h3>
+                            <p>Your physical card will arrive within 5-7 business days</p>
+                            <p class="tracking-info">Tracking information will be sent via SMS</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="next-steps">
+                    <h3>What's Next?</h3>
+                    <ul>
+                        <li><i class="fas fa-mobile-alt"></i> Download our mobile app to manage your card</li>
+                        <li><i class="fas fa-lock"></i> Set up your PIN at any ATM</li>
+                        <li><i class="fas fa-bell"></i> Activate transaction alerts for security</li>
+                    </ul>
+                </div>
+                
+                <div class="action-buttons">
+                    <button class="btn-dashboard" id="dashboardButton">
+                        <i class="fas fa-tachometer-alt"></i>
+                        Go to Dashboard
+                    </button>
+                    <button class="btn-print" id="printButton">
+                        <i class="fas fa-print"></i>
+                        Print Confirmation
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="success.js"></script>
+</body>
+</html>

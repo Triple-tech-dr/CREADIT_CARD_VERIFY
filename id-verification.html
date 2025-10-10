@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ID Verification | SecureCard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <i class="fas fa-shield-alt"></i>
+                <h1>SecureCard</h1>
+            </div>
+            <p class="tagline">Advanced Credit Card Verification System</p>
+        </header>
+
+        <div class="verification-process">
+            <div class="progress-steps">
+                <div class="step completed">
+                    <div class="step-number">1</div>
+                    <div class="step-label">Personal Info</div>
+                </div>
+                <div class="step active">
+                    <div class="step-number">2</div>
+                    <div class="step-label">ID Verification</div>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div class="step-label">Face Recognition</div>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <div class="step-label">Success</div>
+                </div>
+            </div>
+
+            <div class="form-container">
+                <h2>ID Document Verification</h2>
+                <p class="form-description">Upload both sides of your government-issued ID card</p>
+                
+                <div class="id-verification-container">
+                    <div class="id-scan-section">
+                        <div class="id-card-front">
+                            <h3>Front of ID Card</h3>
+                            <div class="upload-container" id="frontUpload">
+                                <div class="upload-placeholder" id="frontPlaceholder">
+                                    <i class="fas fa-cloud-upload-alt"></i>
+                                    <p>Click to upload front of ID</p>
+                                    <span class="upload-note">JPG, PNG or PDF (Max 5MB)</span>
+                                </div>
+                                <input type="file" id="frontFile" accept="image/*" style="display: none;">
+                                <div id="frontPreview" class="preview-result" style="display: none;">
+                                    <img id="frontPreviewImg" src="" alt="Front of ID">
+                                    <button class="btn-change" onclick="document.getElementById('frontFile').click()">
+                                        <i class="fas fa-sync"></i> Change
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="id-card-back">
+                            <h3>Back of ID Card</h3>
+                            <div class="upload-container" id="backUpload">
+                                <div class="upload-placeholder" id="backPlaceholder">
+                                    <i class="fas fa-cloud-upload-alt"></i>
+                                    <p>Click to upload back of ID</p>
+                                    <span class="upload-note">JPG, PNG or PDF (Max 5MB)</span>
+                                </div>
+                                <input type="file" id="backFile" accept="image/*" style="display: none;">
+                                <div id="backPreview" class="preview-result" style="display: none;">
+                                    <img id="backPreviewImg" src="" alt="Back of ID">
+                                    <button class="btn-change" onclick="document.getElementById('backFile').click()">
+                                        <i class="fas fa-sync"></i> Change
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="id-preview">
+                        <h3>Verification Status</h3>
+                        <div class="name-match">
+                            <h4>Name Verification</h4>
+                            <p>Extracted from ID: <span id="extractedName">-</span></p>
+                            <p>Provided name: <span id="providedName">-</span></p>
+                            <div class="match-status" id="nameMatchStatus">
+                                <i class="fas fa-times"></i>
+                                Names not yet matched
+                            </div>
+                        </div>
+                        
+                        <div class="verification-checklist">
+                            <h4>Verification Steps</h4>
+                            <div class="checklist-item" id="checkFront">
+                                <i class="fas fa-circle"></i>
+                                <span>Front of ID uploaded</span>
+                            </div>
+                            <div class="checklist-item" id="checkBack">
+                                <i class="fas fa-circle"></i>
+                                <span>Back of ID uploaded</span>
+                            </div>
+                            <div class="checklist-item" id="checkName">
+                                <i class="fas fa-circle"></i>
+                                <span>Name verified</span>
+                            </div>
+                        </div>
+
+                        <div class="card-preview">
+                            <h4>Your Credit Card Preview</h4>
+                            <div class="credit-card-preview">
+                                <div class="card-header">
+                                    <div class="card-chip"></div>
+                                    <div class="contactless-icon">
+                                        <i class="fas fa-wifi"></i>
+                                    </div>
+                                </div>
+                                <div class="card-number">•••• •••• •••• <span id="previewLastFour">1234</span></div>
+                                <div class="card-details">
+                                    <div class="card-holder">
+                                        <span class="label">Card Holder</span>
+                                        <span id="previewCardHolder">Your Name</span>
+                                    </div>
+                                    <div class="card-expiry">
+                                        <span class="label">Expires</span>
+                                        <span>12/28</span>
+                                    </div>
+                                </div>
+                                <div class="card-logo">
+                                    <i class="fab fa-cc-visa"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="button-group">
+                    <button type="button" class="btn-back" id="backButton">
+                        <i class="fas fa-arrow-left"></i>
+                        Back
+                    </button>
+                    <button type="button" class="btn-next" id="continueToFace" disabled>
+                        Continue to Face Recognition
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+                
+                <div class="security-notice">
+                    <i class="fas fa-shield-alt"></i>
+                    <p>ID documents are verified using advanced OCR technology</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="id-verification.js"></script>
+</body>
+</html>

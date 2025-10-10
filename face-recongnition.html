@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Face Recognition | SecureCard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <i class="fas fa-shield-alt"></i>
+                <h1>SecureCard</h1>
+            </div>
+            <p class="tagline">Advanced Credit Card Verification System</p>
+        </header>
+
+        <div class="verification-process">
+            <div class="progress-steps">
+                <div class="step completed">
+                    <div class="step-number">1</div>
+                    <div class="step-label">Personal Info</div>
+                </div>
+                <div class="step completed">
+                    <div class="step-number">2</div>
+                    <div class="step-label">ID Verification</div>
+                </div>
+                <div class="step active">
+                    <div class="step-number">3</div>
+                    <div class="step-label">Face Recognition</div>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <div class="step-label">Success</div>
+                </div>
+            </div>
+
+            <div class="form-container">
+                <h2>Facial Recognition</h2>
+                <p class="form-description">We need to verify that you match the photo on your ID document</p>
+                
+                <div class="face-recognition-container">
+                    <div class="face-camera-section">
+                        <div class="upload-container" id="faceUpload">
+                            <div class="upload-placeholder" id="facePlaceholder">
+                                <i class="fas fa-user"></i>
+                                <p>Click to upload your selfie</p>
+                                <span class="upload-note">JPG or PNG (Max 5MB)</span>
+                            </div>
+                            <input type="file" id="faceFile" accept="image/*" style="display: none;">
+                            <div id="facePreview" class="preview-result" style="display: none;">
+                                <img id="facePreviewImg" src="" alt="Your selfie">
+                                <button class="btn-change" onclick="document.getElementById('faceFile').click()">
+                                    <i class="fas fa-sync"></i> Change
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="verification-status">
+                            <div class="status-message" id="statusMessage">
+                                Ready for face verification
+                            </div>
+                            <div class="progress-container">
+                                <div class="progress-bar">
+                                    <div id="verificationProgress" class="progress-fill"></div>
+                                </div>
+                                <span id="progressText">0%</span>
+                            </div>
+                        </div>
+                        
+                        <button class="btn-start-verification" id="startVerification">
+                            <i class="fas fa-play"></i>
+                            Start Face Verification
+                        </button>
+                    </div>
+                    
+                    <div class="verification-instructions">
+                        <h3>Verification Instructions</h3>
+                        <ul>
+                            <li><i class="fas fa-check-circle"></i> Ensure good lighting on your face</li>
+                            <li><i class="fas fa-check-circle"></i> Remove sunglasses or hats</li>
+                            <li><i class="fas fa-check-circle"></i> Look directly at the camera</li>
+                            <li><i class="fas fa-check-circle"></i> Use a clear, recent photo</li>
+                            <li><i class="fas fa-check-circle"></i> Make sure your face is clearly visible</li>
+                        </ul>
+                        
+                        <div class="verification-checklist">
+                            <h4>Verification Steps</h4>
+                            <div class="checklist-item" id="checkFaceUpload">
+                                <i class="fas fa-circle"></i>
+                                <span>Selfie uploaded</span>
+                            </div>
+                            <div class="checklist-item" id="checkFaceAnalysis">
+                                <i class="fas fa-circle"></i>
+                                <span>Facial features analyzed</span>
+                            </div>
+                            <div class="checklist-item" id="checkFaceMatch">
+                                <i class="fas fa-circle"></i>
+                                <span>Match with ID photo confirmed</span>
+                            </div>
+                        </div>
+                        
+                        <div class="match-result" id="matchResult">
+                            <i class="fas fa-sync-alt fa-spin"></i>
+                            Waiting for verification to start...
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="button-group">
+                    <button type="button" class="btn-back" id="backButton">
+                        <i class="fas fa-arrow-left"></i>
+                        Back to ID Verification
+                    </button>
+                    <button type="button" class="btn-next" id="continueToSuccess" disabled>
+                        Complete Verification
+                        <i class="fas fa-check"></i>
+                    </button>
+                </div>
+                
+                <div class="security-notice">
+                    <i class="fas fa-shield-alt"></i>
+                    <p>Facial data is processed securely and not stored after verification</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="face-recognition.js"></script>
+</body>
+</html>
